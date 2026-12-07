@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this code package when reusing the reproduction scripts."
+type: software
+title: "Reproducibility code for Fixed-level profiles in age-dependent recursive trees"
+authors:
+  - family-names: "Gałązka"
+    given-names: "Marek"
+  - family-names: "Wdowicka"
+    given-names: "Hanna"
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/mgalazka84/fixed-level-age-trees"
+keywords:
+  - recursive trees
+  - age-dependent attachment
+  - exact enumeration
+  - level profiles

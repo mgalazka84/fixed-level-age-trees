@@ -1,0 +1,49 @@
+{
+  "purpose": "Independent finite-tree checks; not a proof of limiting results.",
+  "arithmetic": "exact rational",
+  "records": [
+    {
+      "kernel": "constant",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    },
+    {
+      "kernel": "linear",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    },
+    {
+      "kernel": "harmonic",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    },
+    {
+      "kernel": "inverse_square",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    },
+    {
+      "kernel": "perturbed_harmonic",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    },
+    {
+      "kernel": "geometric",
+      "max_vertices": 8,
+      "exact_equalities": 70,
+      "largest_enumeration": 5040,
+      "passed": true
+    }
+  ],
+  "total_exact_equalities": 420
+}
