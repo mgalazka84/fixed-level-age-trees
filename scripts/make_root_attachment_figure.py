@@ -56,6 +56,10 @@ def main():
             label=r'Permanent birth weights: $v_i=i^{-2}$')
     ax.plot(n, age, color='#555555', linewidth=1.5, linestyle=(0, (5, 2.6)),
             label=r'Relative-age kernel: $w(k)=k^2$')
+    permanent_limit = 6 / np.pi**2
+    ax.axhline(permanent_limit, color='0.5', linewidth=0.9, linestyle=':', zorder=1)
+    ax.text(2.4, 0.49, r'$1/\zeta(2)\approx0.608$', color='0.35',
+            fontsize=8, va='top')
     ax.set_xscale('log')
     ax.set_yscale('log')
     ax.set_xlim(2, 1000)

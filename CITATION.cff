@@ -7,7 +7,7 @@ authors:
     given-names: "Marek"
   - family-names: "Wdowicka"
     given-names: "Hanna"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/mgalazka84/fixed-level-age-trees"

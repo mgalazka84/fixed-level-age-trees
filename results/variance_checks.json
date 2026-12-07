@@ -1,0 +1,57 @@
+{
+  "purpose": "Exact finite variance identities and bounds; not asymptotic proofs.",
+  "arithmetic": "exact rational",
+  "records": [
+    {
+      "kernel": "constant",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "linear",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "harmonic",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "inverse_square",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "perturbed_harmonic",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "geometric",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    },
+    {
+      "kernel": "oscillating",
+      "max_vertices": 8,
+      "exact_variance_equalities": 35,
+      "variance_bound_checks": 28,
+      "passed": true
+    }
+  ],
+  "total_exact_variance_equalities": 245,
+  "total_variance_bound_checks": 196
+}

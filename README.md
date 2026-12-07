@@ -4,7 +4,7 @@ Reproducibility code accompanying the manuscript by **Marek Gałązka and Hanna
 Wdowicka**, prepared for *Statistics & Probability Letters*.
 
 The code reproduces Figure 1 and checks the finite depth/profile recurrences
-by independently enumerating recursive trees. It does not replace the proofs
+and a martingale variance identity by independently enumerating recursive trees. It does not replace the proofs
 in the manuscript and is not an empirical validation of a network application.
 
 ## Model and conventions
@@ -72,16 +72,48 @@ probabilities for insertion labels `n=2,...,1000`, with exponent `beta=2`:
 The plotting script checks these expressions against their defining finite
 sums at seven insertion labels. No random sampling or random seed is involved.
 The plotted probabilities use floating-point evaluation; the check of the
-closed-form age probability uses rational arithmetic.
+closed-form age probability uses rational arithmetic. A dotted horizontal line
+marks the permanent-weight limit `1/zeta(2) = 6/pi^2`, approximately 0.608.
 
 ![Exact direct-root attachment probabilities](figures/root_attachment_comparison.png)
 
+## Verify the variance argument
+
+Run the additional standard-library check:
+
+```bash
+python scripts/verify_variance.py
+```
+
+For every tree size from 2 through 8, this independently computes the second
+moment of each level population by enumeration and the predictable variance
+of its martingale representation. Exact rational arithmetic confirms that the
+two variances agree. The root variance is also checked against the independent
+Bernoulli formula.
+
+The seven kernels comprise the six above and an oscillating kernel:
+`w(k)=2^k` for even `k`, and `w(k)=2^(-k)` for odd `k`. This last case checks
+the finite bound outside regular variation. Expected output:
+**245 exact variance equalities and 196 variance-bound checks passed**.
+The report is `results/variance_checks.json`. Together with the original
+recurrence checks, this gives 665 exact equalities plus 196 bound checks.
+
+The bound checked at each positive level is
+
+`Var L_n(h) <= sum((1+A_n)^(2(h-a)) M_n(a), a=1,...,h)`
+`<= h (1+A_n)^(2h-1)`,
+
+where `A_n=sum(w(k)/W_k, k=1,...,n-1)` is the exact expected root degree.
+The script accepts the same `--max-n` and `--output` options as the first check.
+
 ## Scope
 
-The enumeration checks finite recurrences, not asymptotic limits or a central
-limit theorem. Figure 1 concerns insertion at level one. The manuscript's
-statements about higher levels, stabilization and limiting population profiles
-are proved analytically.
+The enumeration checks finite identities and bounds, not asymptotic limits or
+a central limit theorem. Figure 1 concerns insertion at level one. The revised
+manuscript proves fixed-level strong laws and L2 convergence for nonsummable
+regularly varying age kernels, a root-level central limit theorem,
+stabilization for summable age kernels, and a comparison with permanent
+birth weights. These asymptotic statements are proved analytically.
 
 The content-dissemination interpretation is an idealized benchmark with a
 fixed topology during transmission, reliable unit-time links and unrestricted
@@ -90,7 +122,7 @@ or performance evaluation of a deployed dissemination protocol.
 
 ## Citation and licence
 
-Version: **1.0.0**, 7 December 2026. Citation metadata is provided in
+Version: **1.1.0**, 7 December 2026. Citation metadata is provided in
 `CITATION.cff`. No DOI has been assigned to this code package.
 
 Copyright (c) 2026 Marek Gałązka and Hanna Wdowicka.
