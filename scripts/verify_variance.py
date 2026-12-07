@@ -21,7 +21,7 @@ def verify_one(size, kernel):
         for i in range(j):
             Q[j][i] = w[j-i] / W[j]
     A = sum(w[k] / W[k] for k in range(1, size))
-    C = 1 + A
+    C = A
     # b[r][j] is the j-th column sum of Q**r; b[0] is all ones.
     b = [[F(1) for _ in range(size)]]
     for r in range(1, size):

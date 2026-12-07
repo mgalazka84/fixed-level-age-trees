@@ -100,10 +100,11 @@ recurrence checks, this gives 665 exact equalities plus 196 bound checks.
 
 The bound checked at each positive level is
 
-`Var L_n(h) <= sum((1+A_n)^(2(h-a)) M_n(a), a=1,...,h)`
-`<= h (1+A_n)^(2h-1)`,
+`Var L_n(h) <= sum(A_n^(2(h-ell)) M_n(ell), ell=1,...,h)`
+`<= h A_n^(2h-1)`, for `n>=2`,
 
 where `A_n=sum(w(k)/W_k, k=1,...,n-1)` is the exact expected root degree.
+Version 1.1.1 verifies the sharpened constant `A_n`; version 1.1.0 used `1+A_n`.
 The script accepts the same `--max-n` and `--output` options as the first check.
 
 ## Scope
@@ -122,7 +123,7 @@ or performance evaluation of a deployed dissemination protocol.
 
 ## Citation and licence
 
-Version: **1.1.0**, 7 December 2026. Citation metadata is provided in
+Version: **1.1.1**, 7 December 2026. Citation metadata is provided in
 `CITATION.cff`. No DOI has been assigned to this code package.
 
 Copyright (c) 2026 Marek Gałązka and Hanna Wdowicka.
