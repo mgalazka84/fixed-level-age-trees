@@ -1,133 +1,65 @@
-# Fixed-level profiles in age-dependent recursive trees
+# Gaussian fluctuations at fixed levels of age-dependent recursive trees
 
-Reproducibility code accompanying the manuscript by **Marek Gałązka and Hanna
-Wdowicka**, prepared for *Statistics & Probability Letters*.
+**Marek Gałązka and Hanna Wdowicka** · [Release v2.0.0](https://github.com/mgalazka84/fixed-level-age-trees/releases/tag/v2.0.0) · [MIT licence](LICENSE)
 
-The code reproduces Figure 1 and checks the finite depth/profile recurrences
-and a martingale variance identity by independently enumerating recursive trees. It does not replace the proofs
-in the manuscript and is not an empirical validation of a network application.
+This repository contains the finite calculations and the two figures for the manuscript. Each vertex $j$ chooses an earlier vertex $i$ independently with probability $w(j-i)/W_{j-1}$, where $W_m=\sum_{r=1}^m w(r)$. The root has label 1 and depth 0. The expected root degree is $A_n=\sum_{r<n}w(r)/W_r$.
 
-## Model and conventions
+All inputs come from deterministic recursions or exact enumeration. No empirical data, random seeds or external datasets are needed. The numerical checks concern finite trees. The proofs of the asymptotic results are in the paper.
 
-The root has label 1 and depth 0. When vertex `n` arrives, its parent `i < n`
-is chosen independently of previous parent choices, with probability
-`w(n-i) / W_(n-1)`, where `W_m = sum(w(k), k=1,...,m)`.
+## Finding a result
 
-The verification uses six positive kernels:
+| Manuscript | Reproduction file | Output |
+| --- | --- | --- |
+| Sections 1 and 3.1, correlations between levels 1 and 2 at 8,000 vertices | [finite_sizes.py](scripts/finite_sizes.py) | [Numerical results](results/finite_sizes.txt) |
+| Lemma 2.1, comparison for the fifth-power kernel | [column_bound.py](scripts/column_bound.py) | [Bounds at 4,000 vertices](results/column_bound.txt) |
+| Sections 2–4, finite profile and covariance formulas, insertion depth and shallow leaves | [check_trees.py](scripts/check_trees.py) | [Exact checks](results/check_trees.txt) |
+| Section 3.2, stretched exponential example | [finite_sizes.py](scripts/finite_sizes.py) | [Results at 500 and 20,000 vertices](results/finite_sizes.txt) |
+| Figure 1, two interpretations of the path 5 → 3 → 1 | [TikZ source](figures/ECP_Descent_Path.tex) | [Figure 1](figures/ECP_Descent_Path.pdf) |
+| Section 4.3, table at two million leaves and direct evaluation up to fifty million | [finite_sizes.py](scripts/finite_sizes.py) | [Table and comparisons](results/finite_sizes.txt) and [CSV](results/depth_two.csv) |
+| Figure 2, probability of a leaf within two edges of the root | [plot_depth.py](scripts/plot_depth.py) | [Figure 2](figures/depth_two.pdf) |
 
-| Kernel | Weight `w(k)` |
-| --- | --- |
-| Constant | `1` |
-| Linear | `k` |
-| Harmonic | `1/k` |
-| Inverse square | `1/k^2` |
-| Perturbed harmonic | `5` at `k=1`, `1/7` at `k=2`, and `2/k` for `k>=3` |
-| Geometric | `2^(-k)` |
+## Reproducing the calculations
 
-## Reproduce the checks
-
-From the repository root, run:
+Use a fresh checkout of the release. Run the commands from the repository root with Python 3.12. The reference run used Python 3.12.16 and the versions in `requirements.txt`. Keep Python assertions enabled.
 
 ```bash
-python scripts/verify_recurrence.py
-```
-
-This command requires only Python's standard library. The default run enumerates
-every labelled recursive tree through `n=8` for each kernel and uses exact
-rational arithmetic. It checks both the insertion-depth law and the expected
-level population against the recurrence.
-
-Expected output: **420 exact equalities passed**. The report is written to
-`results/recurrence_checks.json`. Enumeration at size 8 visits `7! = 5040`
-trees for each kernel; probability mass and tree counts are also checked.
-
-The optional arguments `--max-n` and `--output` select the maximum tree size
-and report path. The default published check is `--max-n 8`; runtime grows
-factorially, so the script accepts sizes only from 2 through 9.
-
-## Reproduce Figure 1
-
-The tested environment uses Python 3.12.16, NumPy 2.3.5 and Matplotlib 3.10.8.
-Install the pinned plotting dependencies and run:
-
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/make_root_attachment_figure.py
+python scripts/check_trees.py
+python scripts/column_bound.py
+python scripts/finite_sizes.py --quick
 ```
 
-Outputs:
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The exact enumeration script uses only the Python standard library. For each of six kernels it checks all 5,040 parent sequences at size eight and 300 pairs of times and levels. It also examines 6,918 ordered binary tree shapes with one to ten leaves. The quick numerical run checks direct and convolution recursions through 200 leaves and leaves the published CSV untouched.
 
-- `figures/root_attachment_comparison.pdf`: vector figure;
-- `figures/root_attachment_comparison.png`: preview;
-- `results/root_attachment_probabilities.csv`: the plotted probabilities.
-
-Both axes are logarithmic. The curves are exact direct-root attachment
-probabilities for insertion labels `n=2,...,1000`, with exponent `beta=2`:
-
-- Permanent birth weights `v_i=i^(-2)`:
-  `P(root parent) = 1 / sum(i^(-2), i=1,...,n-1)`.
-- Relative-age kernel `w(k)=k^2`:
-  `P(root parent) = 6(n-1) / [n(2n-1)]`.
-
-The plotting script checks these expressions against their defining finite
-sums at seven insertion labels. No random sampling or random seed is involved.
-The plotted probabilities use floating-point evaluation; the check of the
-closed-form age probability uses rational arithmetic. A dotted horizontal line
-marks the permanent-weight limit `1/zeta(2) = 6/pi^2`, approximately 0.608.
-
-![Exact direct-root attachment probabilities](figures/root_attachment_comparison.png)
-
-## Verify the variance argument
-
-Run the additional standard-library check:
+For the full table and Figure 2, run
 
 ```bash
-python scripts/verify_variance.py
+python scripts/finite_sizes.py
+python scripts/plot_depth.py
 ```
 
-For every tree size from 2 through 8, this independently computes the second
-moment of each level population by enumeration and the predictable variance
-of its martingale representation. Exact rational arithmetic confirms that the
-two variances agree. The root variance is also checked against the independent
-Bernoulli formula.
+The full calculation uses arrays with up to 50 million entries. Allow at least 1 GB of free memory. The first command prints the results and rewrites [depth_two.csv](results/depth_two.csv). The second rewrites the PDF of Figure 2. To redraw Figure 2 from the archived CSV, run the second command alone. Compare the printed results to the text files above. Final floating-point digits may vary across platforms.
 
-The seven kernels comprise the six above and an oscillating kernel:
-`w(k)=2^k` for even `k`, and `w(k)=2^(-k)` for odd `k`. This last case checks
-the finite bound outside regular variation. Expected output:
-**245 exact variance equalities and 196 variance-bound checks passed**.
-The report is `results/variance_checks.json`. Together with the original
-recurrence checks, this gives 665 exact equalities plus 196 bound checks.
+Figure 1 is a schematic drawing. It can be compiled independently using pdfLaTeX with the standalone, Bera, TikZ and AMS math packages.
 
-The bound checked at each positive level is
+```bash
+pdflatex -halt-on-error -output-directory=figures figures/ECP_Descent_Path.tex
+```
 
-`Var L_n(h) <= sum(A_n^(2(h-ell)) M_n(ell), ell=1,...,h)`
-`<= h A_n^(2h-1)`, for `n>=2`,
+## Reading the results
 
-where `A_n=sum(w(k)/W_k, k=1,...,n-1)` is the exact expected root degree.
-Version 1.1.1 verifies the sharpened constant `A_n`; version 1.1.0 used `1+A_n`.
-The script accepts the same `--max-n` and `--output` options as the first check.
+For a critical beta-splitting tree with $n$ leaves, $Y_h(n)$ counts leaves at distance at most $h$ from the root and $\delta_n$ denotes the minimum depth. In the table, $m_h$ is the mean of $Y_h(n)$, $v_h$ is the probability that $\delta_n\le h$, and $s_h$ is the probability of exactly one leaf within $h$ edges with that leaf at depth $h$. The final column is $s_h/v_h$.
 
-## Scope
+The CSV contains 104 increasing sample sizes. Its columns give the number of leaves (`n`), expected root degree for inverse-age weights (`A`), harmonic number (`H`), mean count (`m2`), hit probability (`v2`), leading approximation (`b2`) and two-term approximation (`corrected`). The last two columns are $\log\log n/\log n$ and $(A_n+3/2)/H_n$.
 
-The enumeration checks finite identities and bounds, not asymptotic limits or
-a central limit theorem. Figure 1 concerns insertion at level one. The revised
-manuscript proves fixed-level strong laws and L2 convergence for nonsummable
-regularly varying age kernels, a root-level central limit theorem,
-stabilization for summable age kernels, and a comparison with permanent
-birth weights. These asymptotic statements are proved analytically.
+At 50 million leaves the direct recursion gives $v_2(n)=0.2766905095$ to ten decimal places. The absolute relative errors of the two approximations are 41.4% and 4.5%. The script prints signed relative errors as fractions.
 
-The content-dissemination interpretation is an idealized benchmark with a
-fixed topology during transmission, reliable unit-time links and unrestricted
-fan-out. This repository contains no observational data and no implementation
-or performance evaluation of a deployed dissemination protocol.
+## Integrity and earlier versions
 
-## Citation and licence
+To verify the downloaded files before regenerating outputs, run `sha256sum -c checksums.sha256` from the repository root on Linux. Generated PDF metadata may depend on the local TeX installation. For citation details see [CITATION.cff](CITATION.cff).
 
-Version: **1.1.1**, 7 December 2026. Citation metadata is provided in
-`CITATION.cff`. No DOI has been assigned to this code package.
+[Version 1.1.1](https://github.com/mgalazka84/fixed-level-age-trees/releases/tag/v1.1.1) accompanies the earlier manuscript *Fixed-level profiles in age-dependent recursive trees*. Its original [instructions](https://github.com/mgalazka84/fixed-level-age-trees/blob/v1.1.1/README.md) describe the retained scripts `verify_recurrence.py`, `verify_variance.py` and `make_root_attachment_figure.py`. The root-attachment comparison belongs to that earlier version. The current Figure 1 is the path diagram linked above.
 
-Copyright (c) 2026 Marek Gałązka and Hanna Wdowicka.
-The code and generated example outputs are distributed under the MIT licence.
-
-The source was prepared with AI assistance. Checks use exact finite-tree
-enumeration and finite-sum comparisons.
+The source was prepared with AI assistance. Checks use exact finite-tree enumeration and finite-sum comparisons.

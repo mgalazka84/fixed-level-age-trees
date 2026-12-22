@@ -1,0 +1,9 @@
+Uniform: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Linear: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Alternating: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Fifth power: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Geometric: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Inverse age: 5040 parent lists, 300 time/level covariance pairs, finite formulas OK
+Uniform leaf and inverse-age insertion depths agree at n=8 (429 ordered shapes).
+Shallow-leaf mean, excess and uniqueness: 6918 shapes for n=1,...,10, depth bounds h=0,...,10 OK.
+All finite identities and inequalities tested above passed.

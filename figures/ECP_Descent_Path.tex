@@ -1,0 +1,36 @@
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{bera,tikz,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182C40}
+\definecolor{trace}{HTML}{006957}
+\definecolor{edge}{HTML}{8494A0}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,text=ink,
+  vert/.style={circle,draw=ink,line width=.6pt,fill=white,minimum size=4.8mm,inner sep=.3pt,font=\small\sffamily},
+  sel/.style={vert,fill=trace,draw=trace,text=white,font=\bfseries\sffamily\small},
+  branch/.style={draw=edge,line width=.75pt,line cap=round},
+  patha/.style={line width=1.45pt,draw=trace,shorten <=2.5mm,shorten >=2.65mm,-{Stealth[length=2.2mm,width=1.8mm]}}]
+\node[font=\sffamily\bfseries\small] at (0,0.82) {Subtree sizes on a leaf path};
+\node[font=\sffamily\bfseries\small] at (6.4,0.82) {Labels on an ancestral path};
+\draw[gray!45,line width=.4pt] (3.15,.42)--(3.15,-3.15);
+\coordinate (a) at (0,0);
+\coordinate (b) at (-1.23,-.96);
+\coordinate (c) at (-2.15,-1.92);
+\draw[branch] (b)--(-.57,-1.92)--(-1.16,-2.88) (-.57,-1.92)--(.02,-2.88) (a)--(1.38,-.96)--(.72,-1.92) (1.38,-.96)--(2.04,-1.92);
+\draw[patha] (a)--(b);\draw[patha] (b)--(c);
+\node[sel] at (a) {5};\node[sel] at (b) {3};\node[sel] at (c) {1};
+\node[vert] at (-.57,-1.92) {2};\node[vert] at (1.38,-.96) {2};
+\foreach \x/\y in {-1.16/-2.88,.02/-2.88,.72/-1.92,2.04/-1.92}{\node[vert] at (\x,\y) {1};}
+\node[text=trace,font=\sffamily\scriptsize] at (-2.2,-2.45) {chosen leaf};
+\coordinate (r) at (6.4,0);
+\coordinate (s) at (7.5,-.96);
+\coordinate (t) at (8.48,-1.92);
+\draw[branch] (r)--(5.3,-.96)--(4.32,-1.92);
+\draw[patha] (t)--(s);\draw[patha] (s)--(r);
+\node[sel] at (r) {1};\node[sel] at (s) {3};\node[sel] at (t) {5};
+\node[vert] at (5.3,-.96) {2};\node[vert] at (4.32,-1.92) {4};
+\node[text=trace,font=\sffamily\scriptsize] at (8.49,-2.45) {last arrival};
+\node[font=\small] at (6.4,-2.96) {$w(r)=1/r$};
+\end{tikzpicture}
+\end{document}
